@@ -1,0 +1,185 @@
+package com.vestevez.criptadeleco;
+
+import java.util.List;
+import java.util.ArrayList;
+
+public class Mundo {
+    private Habitacion habitacionInicial;
+    private Habitacion habitacionMeta;
+    private List<Habitacion> todas = new ArrayList<>(8);;
+
+    public Mundo() {
+        Construir();
+    }
+
+    public List<Habitacion> getTodas() {
+        return this.todas;
+    }
+
+    public void Construir() {
+        // Creo los objetos:
+        Objeto antorcha = new Objeto(
+                "antorcha",
+                "antorcha",
+                "Una antorcha de madera resinosa",
+                Objeto.TipoObjeto.LUZ,
+                0,
+                true,
+                1);
+
+        Objeto pocion = new Objeto(
+                "pocion",
+                "pocion",
+                "Un frasco de cristal verdoso con un líquido que huele a hierbas",
+                Objeto.TipoObjeto.CONSUMIBLE,
+                50,
+                true,
+                1);
+
+        Objeto inscripcion = new Objeto(
+                "inscripcion",
+                "inscripcion",
+                "Grabado a cincel en la pared de la celda: «El Guardián teme la luz",
+                Objeto.TipoObjeto.TESORO,
+                0,
+                false,
+                -1);
+
+        Objeto llave = new Objeto(
+                "llave_bronce",
+                "llave",
+                "Una llave pesada de bronce, con el ojo en forma de lágrima y restos de verdín en los dientes.\nDebe abrir alguna puerta importante de la cripta.",
+                Objeto.TipoObjeto.LLAVE,
+                0,
+                true,
+                -1);
+
+        Objeto espada = new Objeto(
+                "espada_corta", "espada",
+                "Una espada corta de hoja ancha, sin adornos pero bien afilada.\nLa empuñadura está envuelta en cuero gastado.\nEquípala con «usar espada» antes de pelear.",
+                Objeto.TipoObjeto.ARMA, 15,
+                true, 
+                -1);
+
+        Objeto amuletoMenor = new Objeto(
+                "amuleto_menor", "Amuleto de plata",
+                "Un amuleto de plata sin brillo, con una piedra gris en el centro.\nNo es el que buscas, pero algún coleccionista pagaría bien por él.",
+                Objeto.TipoObjeto.TESORO,
+                20,
+                true,
+                -1);
+
+        Objeto amuleto = new Objeto(
+                "amuleto_eco", "Amuleto del Eco",
+                "El Amuleto del Eco.\nUna piedra azulada engarzada en plata que vibra débilmente, como si guardara un sonido a punto de escapar.\nEs lo que has venido a buscar: llévalo hasta la salida.",
+                Objeto.TipoObjeto.TESORO,
+                50,
+                true,
+                -1);
+
+        Objeto elixir = new Objeto(
+                "elixir", "Elixir",
+                "Un frasco pequeño de líquido dorado que brilla con luz propia.\nSolo mirarlo ya reconforta. Debe restaurar por completo a quien lo beba.",
+                Objeto.TipoObjeto.CONSUMIBLE, 100, true, 1);
+
+        // HABITACIONES
+        Habitacion entrada = new Habitacion(
+                "entrada", "Entrada de la Cripta",
+                "Una escalera de piedra desciende hasta esta antecámara húmeda.\nTras de ti, la puerta de piedra se ha cerrado con un golpe sordo y no parece que vaya a abrirse desde dentro.\nEl aire huele a tierra mojada y a cera vieja.\nEn un nicho de la pared hay un soporte para antorchas.\n",
+                "La antecámara de entrada.\nLa puerta de piedra sigue cerrada tras de ti.",
+                Habitacion.TipoHabitacion.NORMAL);
+        this.todas.add(entrada);
+
+        Habitacion celda = new Habitacion(
+                "celda", "Celda del Monje",
+                "Una celda estrecha con un catre de paja podrida y una mesa de madera carcomida.\nAlguien vivió aquí abajo, vigilando la cripta, y dejó sus cosas ordenadas como si pensara volver.\nEn la pared hay algo grabado a cincel.\n",
+                "La celda del monje que vigilaba la cripta.",
+                Habitacion.TipoHabitacion.NORMAL);
+        this.todas.add(celda);
+
+        Habitacion almacen = new Habitacion(
+                "almacen", "Almacén Oscuro",
+                "Estanterías combadas se pierden en la oscuridad, cargadas de ánforas rotas y sacos deshechos.\nSin una luz encendida es imposible distinguir qué hay entre los escombros.\n",
+                "El almacén, entre estanterías y escombros.\n",
+                Habitacion.TipoHabitacion.OSCURA);
+        this.todas.add(almacen);
+
+        Habitacion galeria = new Habitacion(
+                "galeria", "Galería Central",
+                "Una galería amplia con columnas bajas y el techo abovedado.\nEs el cruce de caminos de la cripta: los pasillos parten en\nvarias direcciones y el eco de tus pasos tarda en apagarse.\nAl norte, una puerta de bronce con el ojo en forma de lágrima cierra el paso.",
+                "La galería central, cruce de caminos de la cripta.",
+                Habitacion.TipoHabitacion.NORMAL);
+        this.todas.add(galeria);
+
+        Habitacion capilla = new Habitacion(
+                "capilla", 
+                "Capilla en Ruinas",
+                "Una capilla pequeña y sorprendentemente serena.\nUn rayo de luz cae desde una grieta del techo sobre el altar de piedra,\ny el aire aquí parece más limpio.\nDescansar un momento en este lugar reconforta.",
+                "La capilla en ruinas, bañada por un rayo de luz.",
+                Habitacion.TipoHabitacion.DESCANSO);
+        this.todas.add(capilla);
+
+        Habitacion camaraGuardian = new Habitacion(
+                "camara_guardian", "Cámara del Guardián",
+                "Una cámara circular con el suelo cubierto de polvo intacto,\nsalvo por unas huellas enormes que van y vienen sin rumbo.\nEn el centro, una figura de piedra de dos metros se alza inmóvil...\nhasta que entras.",
+                "La cámara circular del Guardián.",
+                Habitacion.TipoHabitacion.NORMAL);
+        this.todas.add(camaraGuardian);
+
+        Habitacion camaraAmuleto = new Habitacion(
+                "camara_amuleto", "Cámara del Amuleto",
+                "Una sala pequeña y silenciosa, con las paredes cubiertas de relieves que \nrepresentan olas y campanas.\nEn el centro, sobre un pedestal de piedra negra,\ndescansa aquello que has venido a buscar.",
+                "La cámara del Amuleto, con su pedestal de piedra negra.",
+                Habitacion.TipoHabitacion.TESORO);
+        this.todas.add(camaraAmuleto);
+
+        Habitacion escalera = new Habitacion(
+                "escalera", "Escalera de Salida",
+                "Una escalera estrecha asciende hacia una trampilla entreabierta.\nPor la rendija se cuela la luz del día y un aire fresco que sabe a libertad.",
+                "La escalera que sube hacia la trampilla y la luz del día.",
+                Habitacion.TipoHabitacion.SALIDA);
+        this.todas.add(escalera);
+
+        Enemigo guardian = new Enemigo(
+                "Guardián de la Cripta",
+                "Una figura de piedra de dos metros, con los rasgos borrados por los siglos\ny unas manos capaces de aplastar un yelmo.\nSus ojos, dos huecos oscuros, se apartan de la luz como si les doliera.",
+                4000, 
+                120, 
+                true, 
+                false, 
+                "antorcha", 
+                llave);
+
+
+        // COLOCAR CADA COSA EN SU SITIO:
+        entrada.anadirObjeto(antorcha);
+        celda.anadirObjeto(pocion);
+        celda.anadirObjeto(inscripcion);
+        almacen.anadirObjeto(elixir);
+        galeria.anadirObjeto(espada);
+        capilla.anadirObjeto(amuletoMenor);
+        camaraGuardian.setEnemigo(guardian);
+        camaraAmuleto.anadirObjeto(amuleto);
+
+        //CREAR CONEXIONES:
+        entrada.conectar(Habitacion.Direccion.NORTE, almacen);
+        almacen.conectar(Habitacion.Direccion.OESTE, celda);
+        almacen.conectar(Habitacion.Direccion.NORTE, galeria);
+        galeria.conectar(Habitacion.Direccion.ESTE, camaraGuardian);
+        galeria.conectar(Habitacion.Direccion.OESTE, capilla);
+        galeria.conectar(Habitacion.Direccion.NORTE, camaraAmuleto);
+        camaraAmuleto.conectar(Habitacion.Direccion.NORTE, escalera);
+        galeria.setCerradura(Habitacion.Direccion.NORTE, true);
+
+        habitacionInicial = entrada;
+        habitacionMeta = escalera;
+    }
+
+    public Habitacion getHabitacionInicial() {
+        return habitacionInicial;
+    }
+
+    public Habitacion getHabitacionMeta() {
+        return habitacionMeta;
+    }
+}
