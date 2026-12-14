@@ -1,5 +1,8 @@
 package com.vestevez.criptadeleco;
+
 import java.util.Scanner;
+
+import com.vestevez.criptadeleco.Habitacion.Direccion;
 
 public class Comandos {
     private Scanner scanner = new Scanner(System.in);
@@ -18,6 +21,7 @@ public class Comandos {
         System.out.println("Cuando estés listo, pulsa Enter para iniciar la partida");
         scanner.nextLine();
     }
+
     public void confirmarAtaque() {
         System.out.println();
         System.out.println("Pulsa enter para volver a atacar");
@@ -67,10 +71,20 @@ public class Comandos {
                 }
                 break;
             case "describir":
-                juego.cmdDescribir();
+                if (partes.length > 1) {
+                    juego.cmdDescribir(partes[1]);
+                } else {
+                    System.out.println(
+                            "¿Qué quieres describir?\ndescribir habitacion: describe la habitación actual\ndescribir <objeto>: describe un objeto de tu inventario.\n");
+                }
                 break;
             case "d":
-                juego.cmdDescribir();
+                if (partes.length > 1) {
+                    juego.cmdDescribir(partes[1]);
+                } else {
+                    System.out.println(
+                            "¿Qué quieres describir?\ndescribir habitacion: describe la habitación actual\ndescribir <objeto>: describe un objeto de tu inventario.\n");
+                }
                 break;
             case "observar":
                 juego.cmdObservar();
@@ -81,33 +95,50 @@ public class Comandos {
             case "coger":
                 if (partes.length > 1) {
                     juego.cmdCoger(partes[1].trim().toLowerCase());
-                }else{
+                } else {
                     System.out.println("Objeto no encontrado\n");
                 }
                 break;
             case "soltar":
                 if (partes.length > 1) {
                     juego.cmdSoltar(partes[1].trim().toLowerCase());
-                }else{
+                } else {
                     System.out.println("Objeto no encontrado\n");
                 }
                 break;
             case "abrir":
-                switch (partes[1]) {
-                    case "norte":
-                        // Abrir norte
-                        break;
-                    case "sur":
-                        // Abrir sur
-                        break;
-                    case "este":
-                        // Abrir este
-                        break;
-                    case "oeste":
-                        // Abrir oeste
-                    default:
-                        
-                        break;
+                if (partes.length > 1) {
+                    switch (partes[1]) {
+                        case "norte":
+                            juego.cmdAbrir(Direccion.NORTE);
+                            break;
+                        case "n":
+                            juego.cmdAbrir(Direccion.NORTE);
+                            break;
+                        case "sur":
+                            juego.cmdAbrir(Direccion.SUR);
+                            break;
+                        case "s":
+                            juego.cmdAbrir(Direccion.SUR);
+                            break;
+                        case "este":
+                            juego.cmdAbrir(Direccion.ESTE);
+                            break;
+                        case "e":
+                            juego.cmdAbrir(Direccion.ESTE);
+                            break;
+                        case "oeste":
+                            juego.cmdAbrir(Direccion.OESTE);
+                            break;
+                        case "o":
+                            juego.cmdAbrir(Direccion.OESTE);
+                            break;
+                        default:
+                            break;
+                    }
+                } else {
+                    System.out.println(
+                            "Es necesario indicar en qué direccion está la puerta que quieres abrir.\nEjemplos:\nabrir norte\nabrir s\n");
                 }
                 break;
             case "atacar":
@@ -126,7 +157,7 @@ public class Comandos {
                 juego.cmdAyuda();
                 break;
             case "salir":
-                 System.exit(0);
+                System.exit(0);
                 break;
             default:
                 System.out.println(

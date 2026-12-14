@@ -1,6 +1,9 @@
 package com.vestevez.criptadeleco;
 
 import java.util.List;
+
+import com.vestevez.criptadeleco.Habitacion.Direccion;
+
 import java.util.ArrayList;
 
 public class Mundo {
@@ -143,8 +146,8 @@ public class Mundo {
         Enemigo guardian = new Enemigo(
                 "Guardián de la Cripta",
                 "Una figura de piedra de dos metros, con los rasgos borrados por los siglos\ny unas manos capaces de aplastar un yelmo.\nSus ojos, dos huecos oscuros, se apartan de la luz como si les doliera.",
-                4000, 
-                120, 
+                100, 
+                20, 
                 true, 
                 false, 
                 "antorcha", 
@@ -170,6 +173,7 @@ public class Mundo {
         galeria.conectar(Habitacion.Direccion.NORTE, camaraAmuleto);
         camaraAmuleto.conectar(Habitacion.Direccion.NORTE, escalera);
         galeria.setCerradura(Habitacion.Direccion.NORTE, true);
+        galeria.setIdLlave(Direccion.NORTE, "llave_bronce");
 
         habitacionInicial = entrada;
         habitacionMeta = escalera;

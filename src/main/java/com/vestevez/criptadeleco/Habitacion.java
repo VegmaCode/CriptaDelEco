@@ -1,4 +1,5 @@
 package com.vestevez.criptadeleco;
+
 import java.util.List;
 import java.util.ArrayList;
 
@@ -29,9 +30,9 @@ public class Habitacion {
     private String idLlaveEste;
     private String idLlaveOeste;
 
-    // TODO lista de "Objeto"
     private List<Objeto> objetos;
     private Enemigo enemigo;
+    private TipoHabitacion tipo;
 
     public enum TipoHabitacion {
         NORMAL, OSCURA, GUARDIAN, DESCANSO, TESORO, SALIDA
@@ -42,20 +43,30 @@ public class Habitacion {
     }
 
     private Direccion opuesta(Direccion direccion) {
-    switch (direccion) {
-        case NORTE: return Direccion.SUR;
-        case SUR:   return Direccion.NORTE;
-        case ESTE:  return Direccion.OESTE;
-        case OESTE: return Direccion.ESTE;
-        default:    return Direccion.NORTE;
+        switch (direccion) {
+            case NORTE:
+                return Direccion.SUR;
+            case SUR:
+                return Direccion.NORTE;
+            case ESTE:
+                return Direccion.OESTE;
+            case OESTE:
+                return Direccion.ESTE;
+            default:
+                return Direccion.NORTE;
+        }
     }
-}
+
+    public TipoHabitacion getTipoHabitacion(){
+        return tipo;
+    }
 
     public Habitacion(String id, String nombre, String descripcion, String descripcionCorta, TipoHabitacion tipo) {
         this.id = id;
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.descripcionCorta = descripcionCorta;
+        this.tipo = tipo;
         this.norteCerrada = false;
         this.surCerrada = false;
         this.esteCerrada = false;
@@ -138,6 +149,23 @@ public class Habitacion {
         }
     }
 
+    public void setIdLlave(Direccion direccion, String id){
+        switch (direccion) {
+            case NORTE:
+                this.idLlaveNorte = id;
+                break;
+            case SUR:
+                this.idLlaveSur = id;
+                break;
+            case ESTE:
+                this.idLlaveEste = id;
+                break;
+            default:
+                this.idLlaveOeste = id;
+                break;
+        }
+    }
+
     public void marcarVisitada() {
         this.visitada = true;
     }
@@ -188,11 +216,16 @@ public class Habitacion {
 
     public boolean haySalida(Direccion direccion) {
         switch (direccion) {
-            case NORTE: return (getNorte()!=null) ? true : false;
-            case SUR: return (getSur()!=null) ? true : false;
-            case ESTE: return (getEste()!=null) ? true : false;
-            case OESTE: return (getOeste()!=null) ? true : false;
-            default: return false;
+            case NORTE:
+                return (getNorte() != null) ? true : false;
+            case SUR:
+                return (getSur() != null) ? true : false;
+            case ESTE:
+                return (getEste() != null) ? true : false;
+            case OESTE:
+                return (getOeste() != null) ? true : false;
+            default:
+                return false;
         }
     }
 
@@ -233,9 +266,8 @@ public class Habitacion {
         }
     }
 
-
-    public void observar(){
-        //getNombre() + ":\n" + getDescripcion()
+    public void observar() {
+        // getNombre() + ":\n" + getDescripcion()
         String linea = "+------------------------------------------------------------------+";
         String formato = "| %-65s|%n";
         System.out.println(linea);
@@ -243,27 +275,26 @@ public class Habitacion {
         System.out.println(linea);
         System.out.println((visitada) ? this.descripcionCorta : descripcionCorta);
         System.out.println();
-        if (objetos != null && objetos.size() > 0){
+        if (objetos != null && objetos.size() > 0) {
             System.out.printf("La habitacion contiene: ");
             for (Objeto objeto : objetos) {
-                if (objeto != null){
+                if (objeto != null) {
                     System.out.printf("%s  ", objeto.getNombre());
                 }
             }
             System.out.println();
-        }else{
+        } else {
             System.out.println("La habitación parece estar vacía.");
         }
-        if (this.enemigo != null){
+        if (this.enemigo != null) {
             System.out.println("\nEl Guardián te bloquea el paso. No podrás salir mientras siga en pie.");
         }
         System.out.println(linea);
         System.out.println();
     }
 
-
     // ########################
-    //  - Métodos de Objetos -
+    // - Métodos de Objetos -
     // ########################
 
     public void anadirObjeto(Objeto objeto) {
@@ -285,7 +316,7 @@ public class Habitacion {
     }
 
     // ########################
-    //  - Métodos de Enemigos -
+    // - Métodos de Enemigos -
     // ########################
 
     public boolean tieneEnemigoVivo() {

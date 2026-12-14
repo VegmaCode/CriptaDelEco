@@ -8,7 +8,7 @@ public class Jugador {
     private Habitacion habitacionActual;
     private List<Objeto> inventario;
     private int capacidadInventario;
-    private int vidas;
+    //private int vidas;
     private int energia;
     private int energiaMaxima;
     private int magia;
@@ -22,7 +22,7 @@ public class Jugador {
         setNombre(nombre);
         this.habitacionActual = habitacionActual;
         this.capacidadInventario = 3;
-        this.vidas = 3;
+        //this.vidas = 3;
         this.energia = 100;
         this.energiaMaxima = 100;
         this.magia = 100;
@@ -40,9 +40,6 @@ public class Jugador {
         return nombre;
     }
 
-    public int getVidas() {
-        return vidas;
-    }
 
     public int getEnergia() {
         return energia;
@@ -217,12 +214,9 @@ public class Jugador {
             cantidad -= getArmaduraEquipada().getValor();
         }
         if (this.energia < cantidad) {
-            perderVida();
-            if (vidas <= 0){
-                System.out.println("\n" + this.nombre + ", te has quedado sin energía vital.\n");
-                System.out.println("\nPulsa enter para salir.");
-                System.exit(0);
-            }
+            System.out.println("\n" + this.nombre + ", te has quedado sin energía vital.\n");
+            System.out.println("\nPulsa enter para salir.");
+            System.exit(0);
         } else {
             this.energia -= cantidad;
         }
@@ -233,14 +227,6 @@ public class Jugador {
         return cantidad;
     }
 
-    public void perderVida() {
-        if (vidas >= 1) {
-            vidas--;
-            energia = energiaMaxima;
-        } else {
-            // TODO Se vuelve a la habitacion de inicio
-        }
-    }
 
     public void curar(int cantidad) {
         if ((energia + cantidad) > energiaMaxima) {
@@ -268,6 +254,6 @@ public class Jugador {
     }
 
     public boolean estaVivo(){
-            return (vidas > 0) ? true : false;
+            return (energia > 0) ? true : false;
     }
 }
