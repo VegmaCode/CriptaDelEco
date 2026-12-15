@@ -95,7 +95,7 @@ public class Juego {
                     if (jugador.buscarEnInventarioPorTipo(TipoObjeto.LUZ).isEncendido()){
                         jugador.getHabitacionActual().observar();
                     }else{
-                        System.out.println("Esta habitacion está demasiado oscura y es imposible ver nada,\nprueba usanso antorcha.\n");
+                        System.out.println("Esta habitacion está demasiado oscura y es imposible ver nada,\nprueba usando antorcha.\n");
                     }
                 }else{
                     System.out.println("Esta habitacion está demasiado oscura y es imposible ver nada,\nIntenta encontrar una antorcha, suelen estar cerca de la entrada.\n");
@@ -200,6 +200,7 @@ public class Juego {
                             ? "El guardía es muy agresivo y ataca primero"
                             : "El guardián estaba distraído y atacas primero");
             do {
+                System.out.print("\033[2J\033[H");
                 System.out.println(linea);
                 System.out.printf(formato,
                         "Energía " + jugador.getNombre() + ": " + jugador.getEnergia() + "/"
@@ -213,8 +214,10 @@ public class Juego {
                 comandos.confirmarAtaque();
             } while (jugador.getHabitacionActual().getEnemigo().estaVivo() || !jugador.estaVivo());
             if (jugador.estaVivo()) {
+                System.out.print("\033[2J\033[H");
+                System.out.println();
                 System.out.println("\n¡Enhorabuena, has derrotado al guardían de la cámara!");
-                System.out.println("Parece que se le ha caído algo brillante.");
+                System.out.println("Parece que ha dejado " + Comandos.ANSI_YELLOW + "algo brillante" + Comandos.ANSI_RESET + " en la habitación.");
                 abrirCamaraGuardian();
                 jugador.getHabitacionActual().anadirObjeto(jugador.getHabitacionActual().getEnemigo().getBotin());
                 jugador.getHabitacionActual().setEnemigo(null);
@@ -274,6 +277,7 @@ public class Juego {
         System.out.printf(formato, "inventario", "i", "Muestra el inventario del jugador.");
         System.out.printf(formato, "estado", "", "Muestra la vida, energía y daño actual.");
         System.out.printf(formato, "ayuda", "?", "Lista de comandos disponibles.");
+        System.out.printf(formato, "limpiar", "l", "Limpia el texto de la pantalla.");
         System.out.printf(formato, "salir", "", "Termina la partida y cierra el juego.");
         System.out.println(linea);
         System.out.println();

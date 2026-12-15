@@ -7,6 +7,7 @@ import com.vestevez.criptadeleco.Habitacion.Direccion;
 public class Comandos {
     public static final String ANSI_RESET = "\u001B[0m";
     public static final String ANSI_YELLOW = "\u001B[33m";
+    public static final String ANSI_CYAN_BRIGHT = "\u001B[96m";
     private Scanner scanner = new Scanner(System.in);
     private Juego juego;
 
@@ -15,7 +16,11 @@ public class Comandos {
     }
 
     public String leerComando() {
-        return scanner.nextLine();
+        String cmd;
+        System.out.print(ANSI_CYAN_BRIGHT + "> ");
+        cmd = scanner.nextLine();
+        System.out.print(ANSI_RESET);
+        return cmd;
     }
 
     public void confirmarInicio() {
@@ -189,6 +194,12 @@ public class Comandos {
                 break;
             case "?":
                 juego.cmdAyuda();
+                break;
+            case "limpiar":
+                limpiarPantalla();
+                break;
+            case "l":
+                limpiarPantalla();
                 break;
             case "salir":
                 if (confirmarSalir()){
