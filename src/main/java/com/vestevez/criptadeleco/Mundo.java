@@ -43,7 +43,7 @@ public class Mundo {
                                 "carta",
                                 "Carta",
                                 "La carta está rasgada y manchada de sangre seca.\nLa tinta se ha corrida, pero aún se alcanza a leer:\n«...solo el hierro... de la capilla... quebrará la coraza del eterno...»",
-                                Objeto.TipoObjeto.TESORO,
+                                Objeto.TipoObjeto.MANUSCRITO,
                                 0,
                                 false,
                                 -1);

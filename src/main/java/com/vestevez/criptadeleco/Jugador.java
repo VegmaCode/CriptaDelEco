@@ -191,6 +191,16 @@ public class Jugador {
         }
         return null;
     }
+    public Objeto buscarEnInventarioPorTipo(TipoObjeto tipo) {
+        if (inventario != null) {
+            for (int i = 0; i < inventario.size(); i++) {
+                if (inventario.get(i).getTipo() == tipo) {
+                    return inventario.get(i);
+                }
+            }
+        }
+        return null;
+    }
 
     public String[] listarInventario() {
         String[] items = new String[3];

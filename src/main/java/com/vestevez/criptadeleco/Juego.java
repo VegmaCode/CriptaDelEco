@@ -89,10 +89,17 @@ public class Juego {
     }
 
     public void cmdObservar() {
-        if (jugador.getHabitacionActual().getTipoHabitacion() == TipoHabitacion.OSCURA
-                && !jugador.tieneObjetoPorTipo(TipoObjeto.LUZ)) {
-            System.out.println(
-                    "Esta habitacion está demasiado oscura y es imposible ver nada,\nes necesaria alguna fuente de luz.\n");
+        if (jugador.getHabitacionActual().getTipoHabitacion() == TipoHabitacion.OSCURA){
+
+            if(jugador.tieneObjetoPorTipo(TipoObjeto.LUZ)) {
+                    if (jugador.buscarEnInventarioPorTipo(TipoObjeto.LUZ).isEncendido()){
+                        jugador.getHabitacionActual().observar();
+                    }else{
+                        System.out.println("Esta habitacion está demasiado oscura y es imposible ver nada,\nprueba usanso antorcha.\n");
+                    }
+                }else{
+                    System.out.println("Esta habitacion está demasiado oscura y es imposible ver nada,\nIntenta encontrar una antorcha, suelen estar cerca de la entrada.\n");
+                }
         } else {
             jugador.getHabitacionActual().observar();
         }
@@ -101,8 +108,8 @@ public class Juego {
     public void cmdCoger(String objeto) {
         if (jugador.getHabitacionActual().buscarObjeto(objeto) != null) {
             if (jugador.coger(jugador.getHabitacionActual().buscarObjeto(objeto))) {
-                if (jugador.buscarEnInventario(objeto).getTipo() == TipoObjeto.ARMA) {
-                    System.out.println("Usa: usar espada, para equipar el «arma» y aumentar tu daño de ataque.\n");
+                if (jugador.getHabitacionActual().buscarObjeto(objeto).getTipo() == TipoObjeto.ARMA) {
+                    System.out.println("Usa: " + Comandos.ANSI_YELLOW + "usar espada" + Comandos.ANSI_RESET + " para equipar el «arma» y aumentar tu daño de ataque.\n");
                 }
                 System.out.println("Has añadido " + objeto + " a tu inventario.\n");
                 jugador.getHabitacionActual().quitarObjeto((jugador.getHabitacionActual().buscarObjeto(objeto)));
@@ -132,37 +139,38 @@ public class Juego {
             switch (jugador.buscarEnInventario(objeto).getTipo()) {
                 case CONSUMIBLE:
                     jugador.curar(jugador.buscarEnInventario(objeto).getValor());
-                    System.out.println("Usas " + jugador.buscarEnInventario(objeto).getNombre() + " y recuperas " + jugador.buscarEnInventario(objeto).getValor() + " de energía.");
+                    System.out.println("Usas " + jugador.buscarEnInventario(objeto).getNombre() + " y recuperas " + jugador.buscarEnInventario(objeto).getValor() + " de energía.\n");
                     jugador.soltar(objeto);
+                    break;
+                case MANUSCRITO:
+                    System.out.println(jugador.buscarEnInventario(objeto).getDescripcion());
+                    System.out.println();
                     break;
                 case LUZ:
                     jugador.buscarEnInventario(objeto).setEncendido(!jugador.buscarEnInventario(objeto).isEncendido());
-                    System.out.println((jugador.buscarEnInventario(objeto).isEncendido()) ? "Enciendes " + jugador.buscarEnInventario(objeto).getNombre() + "." : "Apagas " + jugador.buscarEnInventario(objeto).getNombre() + ".");
+                    System.out.println((jugador.buscarEnInventario(objeto).isEncendido()) ? "Enciendes " + jugador.buscarEnInventario(objeto).getNombre() + ".\n" : "Apagas " + jugador.buscarEnInventario(objeto).getNombre() + ".\n");
                     break;
                 case ARMA:
                     jugador.equiparArma(jugador.buscarEnInventario(objeto));
-                    System.out.println("Equipas " + jugador.buscarEnInventario(objeto).getNombre() + ".");
+                    System.out.println("Equipas " + jugador.buscarEnInventario(objeto).getNombre() + ".\n");
                     break;
                 case ARMADURA:
                     jugador.equiparArmadura(jugador.buscarEnInventario(objeto));
-                    System.out.println("Te pones " + jugador.buscarEnInventario(objeto).getNombre() + ".");
+                    System.out.println("Te pones " + jugador.buscarEnInventario(objeto).getNombre() + ".\n");
                     break;
                 case LLAVE:
-                    System.out.println("La llave no se usa así: prueba con «abrir norte».");
+                    System.out.println("La llave no se usa así: prueba con «abrir norte».\n");
                     break;
                 case TESORO:
-                    System.out.println(jugador.buscarEnInventario(objeto).getNombre() + " no se usa directamente; llévalo contigo.");
+                    System.out.println(jugador.buscarEnInventario(objeto).getNombre() + " no se usa directamente; llévalo contigo.\n");
                     break;
                 default:
-                    System.out.println("No puedes usar eso.");
+                    System.out.println("No puedes usar eso.\n");
                     break;
             }
         } else {
             System.out.println("Objeto no encontrado.\n");
         }
-    }
-
-    public void cmdExaminar(String objeto) {
     }
 
     public void cmdAbrir(Direccion direccion) {
@@ -255,18 +263,18 @@ public class Juego {
         System.out.println(linea);
         System.out.printf(formato, "Comando", "Atajo", "Qué hace");
         System.out.println(linea);
-        System.out.printf(formato, "ir norte / sur / este / oeste", "n, s, e, o",
-                "Mueve al jugador si hay salida, no está cerrada y (si es oscura)");
-        System.out.printf(formato, "", "", "lleva la linterna");
-        System.out.printf(formato, "describir", "d", "Vuelve a mostrar la descripción completa de la habitación");
-        System.out.printf(formato, "observar", "ob", "Observa detenidamente el entorno y lo describe");
-        System.out.printf(formato, "coger <objeto>", "", "Pasa un objeto de la habitación al inventario (máx. 3)");
-        System.out.printf(formato, "soltar <objeto>", "", "Deja un objeto del inventario en la habitación");
-        System.out.printf(formato, "usar <objeto>", "", "Llama al método usar() del objeto");
-        System.out.printf(formato, "abrir <dirección>", "", "Abre una puerta cerrada si se lleva la llave adecuada");
-        System.out.printf(formato, "atacar", "", "Inicia o continúa el combate con el enemigo presente");
-        System.out.printf(formato, "inventario / estado", "i", "Muestra objetos llevados / vida y energía");
-        System.out.printf(formato, "ayuda / salir", "", "Lista de comandos / termina la partida");
+        System.out.printf(formato, "ir norte / sur / este / oeste", "n, s, e, o", "Mueve al jugador si hay salida y no está cerrada.");
+        System.out.printf(formato, "describir", "d", "Vuelve a mostrar la descripción completa de la habitación.");
+        System.out.printf(formato, "observar", "", "Observa detenidamente el entorno y los objetos disponibles.");
+        System.out.printf(formato, "coger <objeto>", "", "Pasa un objeto de la habitación al inventario (máx. 3).");
+        System.out.printf(formato, "soltar <objeto>", "", "Deja un objeto del inventario en la habitación.");
+        System.out.printf(formato, "usar <objeto>", "", "Equipar armas, usar consumibles o leer manuscritos.");
+        System.out.printf(formato, "abrir <dirección>", "", "Abre una puerta cerrada si se lleva la llave adecuada.");
+        System.out.printf(formato, "atacar", "", "Inicia el combate con el enemigo presente.");
+        System.out.printf(formato, "inventario", "i", "Muestra el inventario del jugador.");
+        System.out.printf(formato, "estado", "", "Muestra la vida, energía y daño actual.");
+        System.out.printf(formato, "ayuda", "?", "Lista de comandos disponibles.");
+        System.out.printf(formato, "salir", "", "Termina la partida y cierra el juego.");
         System.out.println(linea);
         System.out.println();
     }
