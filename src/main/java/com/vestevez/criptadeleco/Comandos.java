@@ -70,6 +70,18 @@ public class Comandos {
                     }
                 }
                 break;
+            case "n":
+                juego.cmdIr("n");
+                break;
+                case "s":
+                juego.cmdIr("s");
+                break;
+                case "e":
+                juego.cmdIr("e");
+                break;
+                case "o":
+                juego.cmdIr("o");
+                break;
             case "describir":
                 if (partes.length > 1) {
                     juego.cmdDescribir(partes[1]);
@@ -89,7 +101,7 @@ public class Comandos {
             case "observar":
                 juego.cmdObservar();
                 break;
-            case "o":
+            case "ob":
                 juego.cmdObservar();
                 break;
             case "coger":

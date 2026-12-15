@@ -35,7 +35,7 @@ public class Habitacion {
     private TipoHabitacion tipo;
 
     public enum TipoHabitacion {
-        NORMAL, OSCURA, GUARDIAN, DESCANSO, TESORO, SALIDA
+        NORMAL, OSCURA, GUARDIAN, TESORO, SALIDA
     }
 
     public enum Direccion {
@@ -163,6 +163,16 @@ public class Habitacion {
             default:
                 this.idLlaveOeste = id;
                 break;
+        }
+    }
+
+    public boolean puertaCerradaEnDireccion(Direccion direccion){
+        switch (direccion) {
+            case NORTE: return norteCerrada;
+            case SUR: return surCerrada;
+            case ESTE: return esteCerrada;
+            case OESTE: return oesteCerrada;
+            default: return true;
         }
     }
 

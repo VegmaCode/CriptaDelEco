@@ -7,6 +7,7 @@ public class Objeto {
     }
 
     private String id;
+    private String comando; //Implementar para búsqueda.
     private String nombre;
     private String descripcion;
     private TipoObjeto tipo;

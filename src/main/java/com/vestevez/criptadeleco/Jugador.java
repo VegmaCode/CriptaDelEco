@@ -3,12 +3,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import com.vestevez.criptadeleco.Objeto.TipoObjeto;
+
 public class Jugador {
     private String nombre;
     private Habitacion habitacionActual;
     private List<Objeto> inventario;
     private int capacidadInventario;
-    //private int vidas;
     private int energia;
     private int energiaMaxima;
     private int magia;
@@ -22,7 +23,6 @@ public class Jugador {
         setNombre(nombre);
         this.habitacionActual = habitacionActual;
         this.capacidadInventario = 3;
-        //this.vidas = 3;
         this.energia = 100;
         this.energiaMaxima = 100;
         this.magia = 100;
@@ -97,6 +97,10 @@ public class Jugador {
         this.habitacionActual = habitacionActual;
     }
 
+    public void setTurnos(int turnos) {
+        this.turnos = turnos;
+    }
+
     // ########################
     // - Movimiento -
     // ########################
@@ -139,10 +143,22 @@ public class Jugador {
         return null;
     }
 
+
     public boolean tieneObjeto(String id) {
         if (inventario != null) {
             for (int i = 0; i < inventario.size(); i++) {
                 if (inventario.get(i).getId().equals(id)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean tieneObjetoPorTipo(TipoObjeto tipo){
+        if (inventario != null){
+            for (Objeto objeto : inventario) {
+                if (objeto.getTipo() == tipo){
                     return true;
                 }
             }
@@ -216,7 +232,8 @@ public class Jugador {
         if (this.energia < cantidad) {
             System.out.println("\n" + this.nombre + ", te has quedado sin energía vital.\n");
             System.out.println("\nPulsa enter para salir.");
-            System.exit(0);
+            //System.exit(0);
+            Juego.mostrarPantallaDerrota();
         } else {
             this.energia -= cantidad;
         }
