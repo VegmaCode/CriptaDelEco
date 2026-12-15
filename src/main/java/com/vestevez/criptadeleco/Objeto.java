@@ -3,11 +3,10 @@ package com.vestevez.criptadeleco;
 public class Objeto {
 
     public enum TipoObjeto {
-        LLAVE, ARMA, CONSUMIBLE, LUZ, TESORO, ARMADURA
+        MANUSCRITO, LLAVE, ARMA, CONSUMIBLE, LUZ, TESORO, ARMADURA
     }
 
     private String id;
-    private String comando; //Implementar para búsqueda.
     private String nombre;
     private String descripcion;
     private TipoObjeto tipo;
@@ -76,33 +75,6 @@ public class Objeto {
 
     public boolean isEncendido() {
         return encendido;
-    }
-
-    // TODO
-    public String usar(Jugador jugador) {
-        switch (tipo) {
-            case CONSUMIBLE:
-                jugador.curar(valor);
-                consumirUso();
-                return "Usas " + nombre + " y recuperas " + valor + " de energía.";
-            case LUZ:
-                encendido = !encendido;
-                return encendido
-                        ? "Enciendes " + nombre + "."
-                        : "Apagas " + nombre + ".";
-            case ARMA:
-                jugador.equiparArma(this);
-                return "Equipas " + nombre + ".";
-            case ARMADURA:
-                jugador.equiparArmadura(this);
-                return "Te pones " + nombre + ".";
-            case LLAVE:
-                return "La llave no se usa así: prueba con «abrir norte».";
-            case TESORO:
-                return nombre + " no se usa directamente; llévalo contigo.";
-            default:
-                return "No puedes usar eso.";
-        }
     }
 
     private void consumirUso() {

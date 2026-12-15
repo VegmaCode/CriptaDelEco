@@ -7,9 +7,7 @@ import com.vestevez.criptadeleco.Objeto.TipoObjeto;
 public class Juego {
 
     private static final String TEXTO_VICTORIA = "Empujas la trampilla y sales a la luz del día con el Amuleto del Eco entre las manos.\nAl tocarlo, un sonido grave y lejano,\ncomo de una campana bajo el agua, se extiende por las ruinas y se apaga poco a poco.\nLo has conseguido.";
-
     private static final String TEXTO_DERROTA = "La oscuridad de la cripta se cierra sobre ti.\nEl eco de tus pasos se apaga, y el Amuleto seguirá esperando a otro explorador.";
-
     private static final String TEXTO_SALIDA_SIN_AMULETO = "La trampilla está entreabierta y podrías salir...\npero sin el Amuleto del Eco, todo este descenso habrá sido en vano.\nTodavía estás a tiempo de volver a por él.";
 
     private Mundo mundo;
@@ -64,10 +62,14 @@ public class Juego {
                     cerrarCamaraGuardian();
                 }
                 comandos.limpiarPantalla();
-                if (jugador.getHabitacionActual().getTipoHabitacion() == TipoHabitacion.SALIDA && jugador.tieneObjetoPorTipo(TipoObjeto.TESORO)){
+                if (jugador.getHabitacionActual().getTipoHabitacion() == TipoHabitacion.SALIDA
+                        && jugador.tieneObjetoPorTipo(TipoObjeto.TESORO)) {
                     this.terminado = true;
                     this.victoria = true;
-                }else if (jugador.getHabitacionActual().isVisitada()) {
+                } else if (jugador.getHabitacionActual().getTipoHabitacion() == TipoHabitacion.SALIDA
+                        && !jugador.tieneObjetoPorTipo(TipoObjeto.TESORO)) {
+                    mostrarSalidaSinAmuleto();
+                } else if (jugador.getHabitacionActual().isVisitada()) {
                     cambioHabitacion(jugador.getHabitacionActual());
                 } else {
                     nuevaHabitacion(jugador.getHabitacionActual());
@@ -81,16 +83,9 @@ public class Juego {
         }
     }
 
-    public void cmdDescribir(String parametro) {
-        parametro = parametro.trim().toLowerCase();
-        if (parametro.equals("h") || parametro.equals("habitacion")) {
-            System.out.println(jugador.getHabitacionActual().getDescripcion());
-        } else if (jugador.buscarEnInventario(parametro) != null) {
-            System.out.println(jugador.buscarEnInventario(parametro).getDescripcion());
-            System.out.println();
-        } else {
-            System.out.println("Objeto no encontrado.\n");
-        }
+    public void cmdDescribir() {
+        System.out.println(jugador.getHabitacionActual().getDescripcion());
+        System.out.println();
     }
 
     public void cmdObservar() {
@@ -106,6 +101,9 @@ public class Juego {
     public void cmdCoger(String objeto) {
         if (jugador.getHabitacionActual().buscarObjeto(objeto) != null) {
             if (jugador.coger(jugador.getHabitacionActual().buscarObjeto(objeto))) {
+                if (jugador.buscarEnInventario(objeto).getTipo() == TipoObjeto.ARMA) {
+                    System.out.println("Usa: usar espada, para equipar el «arma» y aumentar tu daño de ataque.\n");
+                }
                 System.out.println("Has añadido " + objeto + " a tu inventario.\n");
                 jugador.getHabitacionActual().quitarObjeto((jugador.getHabitacionActual().buscarObjeto(objeto)));
             } else if (jugador.invetarioLleno()) {
@@ -119,6 +117,9 @@ public class Juego {
     public void cmdSoltar(String objeto) {
         if (jugador.buscarEnInventario(objeto) != null) {
             jugador.getHabitacionActual().anadirObjeto(jugador.buscarEnInventario(objeto));
+            if (jugador.buscarEnInventario(objeto).getTipo() == Objeto.TipoObjeto.ARMA){
+                jugador.setDanio(jugador.getDanioBase());
+            }
             jugador.soltar(objeto);
             System.out.println("Has dejado " + objeto + " en la habitación.\n");
         } else {
@@ -127,7 +128,38 @@ public class Juego {
     }
 
     public void cmdUsar(String objeto) {
-        //TODO ELIXIR
+        if (jugador.buscarEnInventario(objeto) != null) {
+            switch (jugador.buscarEnInventario(objeto).getTipo()) {
+                case CONSUMIBLE:
+                    jugador.curar(jugador.buscarEnInventario(objeto).getValor());
+                    System.out.println("Usas " + jugador.buscarEnInventario(objeto).getNombre() + " y recuperas " + jugador.buscarEnInventario(objeto).getValor() + " de energía.");
+                    jugador.soltar(objeto);
+                    break;
+                case LUZ:
+                    jugador.buscarEnInventario(objeto).setEncendido(!jugador.buscarEnInventario(objeto).isEncendido());
+                    System.out.println((jugador.buscarEnInventario(objeto).isEncendido()) ? "Enciendes " + jugador.buscarEnInventario(objeto).getNombre() + "." : "Apagas " + jugador.buscarEnInventario(objeto).getNombre() + ".");
+                    break;
+                case ARMA:
+                    jugador.equiparArma(jugador.buscarEnInventario(objeto));
+                    System.out.println("Equipas " + jugador.buscarEnInventario(objeto).getNombre() + ".");
+                    break;
+                case ARMADURA:
+                    jugador.equiparArmadura(jugador.buscarEnInventario(objeto));
+                    System.out.println("Te pones " + jugador.buscarEnInventario(objeto).getNombre() + ".");
+                    break;
+                case LLAVE:
+                    System.out.println("La llave no se usa así: prueba con «abrir norte».");
+                    break;
+                case TESORO:
+                    System.out.println(jugador.buscarEnInventario(objeto).getNombre() + " no se usa directamente; llévalo contigo.");
+                    break;
+                default:
+                    System.out.println("No puedes usar eso.");
+                    break;
+            }
+        } else {
+            System.out.println("Objeto no encontrado.\n");
+        }
     }
 
     public void cmdExaminar(String objeto) {
@@ -138,11 +170,12 @@ public class Juego {
             jugador.getHabitacionActual().setCerradura(direccion, false);
             jugador.soltar(jugador.getHabitacionActual().getIdLlave(direccion));
             System.out.println("¡La puerta se ha abierto!\n");
-        } else if (jugador.getHabitacionActual().haySalida(direccion) && !jugador.getHabitacionActual().puertaCerradaEnDireccion(direccion)){
+        } else if (jugador.getHabitacionActual().haySalida(direccion)
+                && !jugador.getHabitacionActual().puertaCerradaEnDireccion(direccion)) {
             System.out.println("La puerta ya está abierta.\n");
-        }else if (!jugador.getHabitacionActual().haySalida(direccion)){
+        } else if (!jugador.getHabitacionActual().haySalida(direccion)) {
             System.out.println("No hay salida en esta dirección\n");
-        }else{
+        } else {
             System.out.println("Es necesaria la «llave» correcta.\n");
 
         }
@@ -167,7 +200,7 @@ public class Juego {
                         + "/" + jugador.getHabitacionActual().getEnemigo().getVidaMaxima());
                 System.out.println(linea);
                 System.out.println(jugador.getHabitacionActual().getEnemigo()
-                        .recibirDanio((jugador.tieneObjeto("espada")) ? 35 : 10, null));
+                        .recibirDanio(jugador.getDanio()));
                 System.out.println(jugador.getHabitacionActual().getEnemigo().atacar(jugador));
                 comandos.confirmarAtaque();
             } while (jugador.getHabitacionActual().getEnemigo().estaVivo() || !jugador.estaVivo());
@@ -207,6 +240,7 @@ public class Juego {
         System.out.printf(formato, "Habitación actual: " + jugador.getHabitacionActual().getNombre());
         System.out.printf(formato, "Energía: " + jugador.getEnergia() + "/" + jugador.getEnergiaMaxima());
         System.out.printf(formato, "Magia: " + jugador.getMagia() + "/" + jugador.getMagiaMaxima());
+        System.out.printf(formato, "Daño: " + jugador.getDanio());
         System.out.println(linea);
         System.out.printf("|%22sInventario%21s|%n", "", "");
         cmdInventario();
@@ -288,7 +322,7 @@ public class Juego {
 
     public void abrirCamaraGuardian() {
         for (Habitacion hab : mundo.getTodas()) {
-            if (hab.getTipoHabitacion() == TipoHabitacion.GUARDIAN){
+            if (hab.getTipoHabitacion() == TipoHabitacion.GUARDIAN) {
                 hab.setCerradura(Habitacion.Direccion.NORTE, false);
                 hab.setCerradura(Habitacion.Direccion.SUR, false);
                 hab.setCerradura(Habitacion.Direccion.ESTE, false);
@@ -297,19 +331,18 @@ public class Juego {
         }
     }
 
-    private void mostrarPantallaVictoria(){
+    private void mostrarPantallaVictoria() {
         nuevaHabitacion(jugador.getHabitacionActual());
         System.out.println();
         System.out.println(TEXTO_VICTORIA);
-        comandos.confirmarAtaque();
+        comandos.confirmarFin();
     }
 
-
-    private void mostrarSalidaSinAmuleto(){
+    private void mostrarSalidaSinAmuleto() {
         nuevaHabitacion(jugador.getHabitacionActual());
         System.out.println();
         System.out.println(TEXTO_SALIDA_SIN_AMULETO);
-        comandos.confirmarAtaque();
+        comandos.confirmarTextoSinAmuleto();
     }
 
 }

@@ -8,9 +8,7 @@ public class Habitacion {
     private String nombre;
     private String descripcion;
     private String descripcionCorta;
-    private String textoEvento;
     private boolean visitada;
-    private boolean requiereLuz;
 
     // Habitaciones vecinas:
     private Habitacion norte;
@@ -277,7 +275,6 @@ public class Habitacion {
     }
 
     public void observar() {
-        // getNombre() + ":\n" + getDescripcion()
         String linea = "+------------------------------------------------------------------+";
         String formato = "| %-65s|%n";
         System.out.println(linea);

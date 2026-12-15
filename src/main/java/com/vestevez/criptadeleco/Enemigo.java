@@ -56,10 +56,7 @@ public class Enemigo {
     //  - Combate y estado -
     // ########################
 
-    public String recibirDanio(int cantidad, Objeto arma){
-        if(arma != null && arma.getNombre().trim().toLowerCase().equals(this.debilidad)){
-            cantidad = cantidad * 2;
-        }
+    public String recibirDanio(int cantidad){
         if (vida - cantidad < 0){
             vida = 0;
         }else{

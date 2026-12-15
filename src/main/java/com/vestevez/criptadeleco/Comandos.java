@@ -18,14 +18,27 @@ public class Comandos {
 
     public void confirmarInicio() {
         System.out.println();
-        System.out.println("Cuando estés listo, pulsa Enter para iniciar la partida");
+        System.out.println("Cuando estés listo, pulsa Enter para iniciar la partida.");
         scanner.nextLine();
     }
 
     public void confirmarAtaque() {
         System.out.println();
-        System.out.println("Pulsa enter para volver a atacar");
+        System.out.println("Pulsa enter para volver a atacar.");
         scanner.nextLine();
+    }
+
+    public void confirmarFin() {
+        System.out.println();
+        System.out.println("Enhorabuena guerrero, pulsa Enter para salir.");
+        scanner.nextLine();
+    }
+
+    public void confirmarTextoSinAmuleto() {
+        System.out.println();
+        System.out.println("Debes volver a por el amuleto, pulsa Enter para continuar.");
+        scanner.nextLine();
+
     }
 
     public void limpiarPantalla() {
@@ -73,30 +86,17 @@ public class Comandos {
             case "n":
                 juego.cmdIr("n");
                 break;
-                case "s":
+            case "s":
                 juego.cmdIr("s");
                 break;
-                case "e":
+            case "e":
                 juego.cmdIr("e");
                 break;
-                case "o":
+            case "o":
                 juego.cmdIr("o");
                 break;
             case "describir":
-                if (partes.length > 1) {
-                    juego.cmdDescribir(partes[1]);
-                } else {
-                    System.out.println(
-                            "¿Qué quieres describir?\ndescribir habitacion: describe la habitación actual\ndescribir <objeto>: describe un objeto de tu inventario.\n");
-                }
-                break;
-            case "d":
-                if (partes.length > 1) {
-                    juego.cmdDescribir(partes[1]);
-                } else {
-                    System.out.println(
-                            "¿Qué quieres describir?\ndescribir habitacion: describe la habitación actual\ndescribir <objeto>: describe un objeto de tu inventario.\n");
-                }
+                juego.cmdDescribir();
                 break;
             case "observar":
                 juego.cmdObservar();
@@ -108,16 +108,24 @@ public class Comandos {
                 if (partes.length > 1) {
                     juego.cmdCoger(partes[1].trim().toLowerCase());
                 } else {
-                    System.out.println("Objeto no encontrado\n");
+                    System.out.println("Debes escribir: coger + «objeto».\n");
                 }
                 break;
             case "soltar":
                 if (partes.length > 1) {
                     juego.cmdSoltar(partes[1].trim().toLowerCase());
                 } else {
-                    System.out.println("Objeto no encontrado\n");
+                    System.out.println("Debes escribir: soltar + «objeto».\n");
                 }
                 break;
+            case "usar":
+                if (partes.length > 1) {
+                    juego.cmdUsar(partes[1].trim().toLowerCase());
+                } else {
+                    System.out.println("Debes usar: usar + «objeto».\n");
+                }
+                break;
+
             case "abrir":
                 if (partes.length > 1) {
                     switch (partes[1]) {

@@ -10,6 +10,8 @@ public class Jugador {
     private Habitacion habitacionActual;
     private List<Objeto> inventario;
     private int capacidadInventario;
+    private int danio;
+    private int danioBase;
     private int energia;
     private int energiaMaxima;
     private int magia;
@@ -23,6 +25,8 @@ public class Jugador {
         setNombre(nombre);
         this.habitacionActual = habitacionActual;
         this.capacidadInventario = 3;
+        this.danioBase = 10;
+        this.danio = 10;
         this.energia = 100;
         this.energiaMaxima = 100;
         this.magia = 100;
@@ -39,7 +43,6 @@ public class Jugador {
     public String getNombre() {
         return nombre;
     }
-
 
     public int getEnergia() {
         return energia;
@@ -81,6 +84,14 @@ public class Jugador {
         return turnos;
     }
 
+    public int getDanio() {
+        return danio;
+    }
+
+    public int getDanioBase() {
+        return danioBase;
+    }
+
     // ########################
     // - Setters -
     // ########################
@@ -99,6 +110,10 @@ public class Jugador {
 
     public void setTurnos(int turnos) {
         this.turnos = turnos;
+    }
+
+    public void setDanio(int danio) {
+        this.danio = danio;
     }
 
     // ########################
@@ -193,7 +208,7 @@ public class Jugador {
     }
 
     public boolean invetarioLleno() {
-        if (inventario.contains(null)) {
+        if (inventario.size() >= 3) {
             return true;
         } else {
             return false;
@@ -201,14 +216,7 @@ public class Jugador {
     }
 
     public void equiparArma(Objeto objeto) {
-        if (getArmaEquipada() != null) {
-            for (int i = 0; i < inventario.size(); i++) {
-                if (this.inventario.get(i).getTipo() == Objeto.TipoObjeto.ARMA) {
-                    this.armaEquipada = this.inventario.get(i);
-
-                }
-            }
-        }
+        setDanio(objeto.getValor());
     }
 
     public void equiparArmadura(Objeto objeto) {
@@ -232,8 +240,7 @@ public class Jugador {
         if (this.energia < cantidad) {
             System.out.println("\n" + this.nombre + ", te has quedado sin energía vital.\n");
             System.out.println("\nPulsa enter para salir.");
-            //System.exit(0);
-            Juego.mostrarPantallaDerrota();
+            System.exit(0);
         } else {
             this.energia -= cantidad;
         }
@@ -243,7 +250,6 @@ public class Jugador {
     public int danioRecibido(int cantidad){
         return cantidad;
     }
-
 
     public void curar(int cantidad) {
         if ((energia + cantidad) > energiaMaxima) {
