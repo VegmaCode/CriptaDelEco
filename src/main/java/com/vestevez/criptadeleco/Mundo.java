@@ -170,6 +170,7 @@ public class Mundo {
                 galeria.conectar(Habitacion.Direccion.NORTE, camaraAmuleto);
                 camaraAmuleto.conectar(Habitacion.Direccion.NORTE, escalera);
 
+                // CERRAR HABITACIONES:
                 galeria.setCerradura(Direccion.NORTE, true);
                 galeria.setIdLlave(Direccion.NORTE, "llave_2");
                 galeria.setCerradura(Direccion.OESTE, true);

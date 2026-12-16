@@ -159,7 +159,7 @@ public class Juego {
                     System.out.println("Te pones " + Comandos.ANSI_YELLOW + jugador.buscarEnInventario(objeto).getNombre() + Comandos.ANSI_YELLOW + ".\n");
                     break;
                 case LLAVE:
-                    System.out.println("La llave no se usa así: prueba con" + Comandos.ANSI_YELLOW + "«abrir norte»" + Comandos.ANSI_RESET + ".\n");
+                    System.out.println("La llave no se usa así: prueba con " + Comandos.ANSI_YELLOW + "«abrir norte»" + Comandos.ANSI_RESET + ".\n");
                     break;
                 case TESORO:
                     System.out.println(Comandos.ANSI_YELLOW + jugador.buscarEnInventario(objeto).getNombre() + Comandos.ANSI_RESET + " no se usa directamente; llévalo contigo.\n");
@@ -168,7 +168,10 @@ public class Juego {
                     System.out.println("No puedes usar eso.\n");
                     break;
             }
-        } else {
+        } else if(objeto.trim().toLowerCase().equals("llave")){
+            System.out.println("La llave no se usa así: prueba con " + Comandos.ANSI_YELLOW + "«abrir norte»" + Comandos.ANSI_RESET + ".\n");
+        }
+            else {
             System.out.println("Objeto no encontrado.\n");
         }
     }
@@ -237,9 +240,9 @@ public class Juego {
         System.out.println(linea);
         System.out.printf(formato, "Espacio 1", "Espacio 2", "Espacio 3");
         System.out.println(linea);
-        System.out.printf(formato, jugador.listarInventario()[0], jugador.listarInventario()[1],
-                jugador.listarInventario()[2]);
+        System.out.printf(formato, jugador.listarInventario()[0], jugador.listarInventario()[1], jugador.listarInventario()[2]);
         System.out.println(linea);
+        System.out.println();
     }
 
     public void cmdEstado() {
@@ -357,4 +360,9 @@ public class Juego {
         comandos.confirmarTextoSinAmuleto();
     }
 
+    private void mostrarPantallaDerrota() {
+        System.out.println();
+        System.out.println(TEXTO_DERROTA);
+        comandos.confirmarFin();
+    }
 }
