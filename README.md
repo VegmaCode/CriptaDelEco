@@ -75,7 +75,14 @@ com.vestevez.criptadeleco/
 ## 🚀 Cómo jugar
 
 1. Clona este repositorio o descarga los archivos fuente.
-2. Ábrelo en tu IDE favorito (IntelliJ IDEA, Eclipse, VS Code o NetBeans).
-3. Ejecuta la clase `Main.java` dentro del paquete `com.vestevez.criptadeleco`.
+```bash
+# Clonar el repositorio
+git clone https://github.com/VegmaCode/CriptaDelEco.git
+```
+2. Desde la carpeta descargada compila y ejecuta.
+```bash
+# Compilar y ejecutar
+mvn compile exec:java
+```
 
-> 💡 **Consejo:** Ejecútalo en una terminal compatible con colores ANSI (Windows Terminal, iTerm2, GNOME Terminal o la consola integrada de tu IDE) para visualizar correctamente los colores y el limpiado de pantalla.
+> 💡 **Consejo:** Es necesario tener instalado Maven y ejecutarlo en una terminal compatible con colores ANSI para visualizar correctamente los colores y el limpiado de pantalla.
