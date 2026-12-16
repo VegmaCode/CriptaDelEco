@@ -111,7 +111,7 @@ public class Juego {
                 if (jugador.getHabitacionActual().buscarObjeto(objeto).getTipo() == TipoObjeto.ARMA) {
                     System.out.println("Usa: " + Comandos.ANSI_YELLOW + "usar espada" + Comandos.ANSI_RESET + " para equipar el «arma» y aumentar tu daño de ataque.\n");
                 }
-                System.out.println("Has añadido " + objeto + " a tu inventario.\n");
+                System.out.println("Has añadido " + Comandos.ANSI_YELLOW + objeto + Comandos.ANSI_RESET + " a tu inventario.\n");
                 jugador.getHabitacionActual().quitarObjeto((jugador.getHabitacionActual().buscarObjeto(objeto)));
             } else if (jugador.invetarioLleno()) {
                 System.out.println("Ya llevas 3 objetos. Tendrás que soltar algo primero.\n");
@@ -128,7 +128,7 @@ public class Juego {
                 jugador.setDanio(jugador.getDanioBase());
             }
             jugador.soltar(objeto);
-            System.out.println("Has dejado " + objeto + " en la habitación.\n");
+            System.out.println("Has dejado " + Comandos.ANSI_YELLOW + objeto + Comandos.ANSI_RESET + " en la habitación.\n");
         } else {
             System.out.println("Esta habitación esta a rebosar, no parece caber nada más aquí.\n");
         }
@@ -139,7 +139,7 @@ public class Juego {
             switch (jugador.buscarEnInventario(objeto).getTipo()) {
                 case CONSUMIBLE:
                     jugador.curar(jugador.buscarEnInventario(objeto).getValor());
-                    System.out.println("Usas " + jugador.buscarEnInventario(objeto).getNombre() + " y recuperas " + jugador.buscarEnInventario(objeto).getValor() + " de energía.\n");
+                    System.out.println("Usas " + Comandos.ANSI_YELLOW + jugador.buscarEnInventario(objeto).getNombre() + Comandos.ANSI_RESET + " y recuperas " + jugador.buscarEnInventario(objeto).getValor() + " de energía.\n");
                     jugador.soltar(objeto);
                     break;
                 case MANUSCRITO:
@@ -148,7 +148,7 @@ public class Juego {
                     break;
                 case LUZ:
                     jugador.buscarEnInventario(objeto).setEncendido(!jugador.buscarEnInventario(objeto).isEncendido());
-                    System.out.println((jugador.buscarEnInventario(objeto).isEncendido()) ? "Enciendes " + jugador.buscarEnInventario(objeto).getNombre() + ".\n" : "Apagas " + jugador.buscarEnInventario(objeto).getNombre() + ".\n");
+                    System.out.println((jugador.buscarEnInventario(objeto).isEncendido()) ? "Enciendes " + Comandos.ANSI_YELLOW + jugador.buscarEnInventario(objeto).getNombre() + Comandos.ANSI_RESET + ".\n" : "Apagas " + Comandos.ANSI_YELLOW + jugador.buscarEnInventario(objeto).getNombre() + Comandos.ANSI_RESET + ".\n");
                     break;
                 case ARMA:
                     jugador.equiparArma(jugador.buscarEnInventario(objeto));
@@ -156,13 +156,13 @@ public class Juego {
                     break;
                 case ARMADURA:
                     jugador.equiparArmadura(jugador.buscarEnInventario(objeto));
-                    System.out.println("Te pones " + jugador.buscarEnInventario(objeto).getNombre() + ".\n");
+                    System.out.println("Te pones " + Comandos.ANSI_YELLOW + jugador.buscarEnInventario(objeto).getNombre() + Comandos.ANSI_YELLOW + ".\n");
                     break;
                 case LLAVE:
-                    System.out.println("La llave no se usa así: prueba con «abrir norte».\n");
+                    System.out.println("La llave no se usa así: prueba con" + Comandos.ANSI_YELLOW + "«abrir norte»" + Comandos.ANSI_RESET + ".\n");
                     break;
                 case TESORO:
-                    System.out.println(jugador.buscarEnInventario(objeto).getNombre() + " no se usa directamente; llévalo contigo.\n");
+                    System.out.println(Comandos.ANSI_YELLOW + jugador.buscarEnInventario(objeto).getNombre() + Comandos.ANSI_RESET + " no se usa directamente; llévalo contigo.\n");
                     break;
                 default:
                     System.out.println("No puedes usar eso.\n");
