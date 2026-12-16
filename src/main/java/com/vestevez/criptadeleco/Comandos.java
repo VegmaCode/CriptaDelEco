@@ -97,6 +97,8 @@ public class Comandos {
                             System.out.println("Dirección no reconocida, debe ser " + ANSI_YELLOW + "(norte, sur, este o oeste)\n" + ANSI_RESET);
                             break;
                     }
+                }else{
+                    System.out.println("Dirección no reconocida, debe ser " + ANSI_YELLOW + "(norte, sur, este o oeste)\n" + ANSI_RESET);
                 }
                 break;
             case "n":

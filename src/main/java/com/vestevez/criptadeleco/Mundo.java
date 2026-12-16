@@ -42,7 +42,7 @@ public class Mundo {
                 Objeto carta = new Objeto(
                                 "carta",
                                 "Carta",
-                                "La carta está rasgada y manchada de sangre seca.\nLa tinta se ha corrida, pero aún se alcanza a leer:\n«...solo el hierro... de la capilla... quebrará la coraza del eterno...»",
+                                "La carta está rasgada y manchada de sangre seca.\nLa tinta se ha corrido, pero aún se alcanza a leer:\n«...solo el hierro... de la capilla... ... al oeste galería... quebrará la coraza del eterno...»",
                                 Objeto.TipoObjeto.MANUSCRITO,
                                 0,
                                 false,
@@ -108,7 +108,7 @@ public class Mundo {
 
                 Habitacion galeria = new Habitacion(
                                 "galeria", "Galería Central",
-                                "Una galería amplia con columnas bajas y el techo abovedado.\nEs el cruce de caminos de la cripta: los pasillos parten en\nvarias direcciones y el eco de tus pasos tarda en apagarse.\nAl norte, una puerta de bronce con el ojo en forma de lágrima cierra el paso.",
+                                "Una galería amplia con columnas bajas y el techo abovedado.\nEs el cruce de caminos de la cripta: los pasillos parten en\nvarias direcciones y el eco de tus pasos tarda en apagarse.\nAl " + Comandos.ANSI_YELLOW + "norte" + Comandos.ANSI_RESET + ", una puerta de bronce con el ojo en forma de lágrima cierra el paso.\nAl " + Comandos.ANSI_YELLOW + "oeste" + Comandos.ANSI_RESET + ", una reja de hierro bloquea el paso hacia un recinto donde aún duermen plegarias olvidadas.\nAl " + Comandos.ANSI_YELLOW + "este"  + Comandos.ANSI_RESET +  ", un aura de muerte pura te hiela la sangre; cruzar ese umbral parece una sentencia escrita en hueso.",
                                 "La galería central, cruce de caminos de la cripta.",
                                 Habitacion.TipoHabitacion.NORMAL);
                 this.todas.add(galeria);
