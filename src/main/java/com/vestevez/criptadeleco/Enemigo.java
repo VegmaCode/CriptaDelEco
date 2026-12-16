@@ -52,10 +52,24 @@ public class Enemigo {
         return agresivo;
     }
 
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public boolean getBloqueaSalida() {
+        return bloqueaSalida;
+    }
+
     // ########################
     //  - Combate y estado -
     // ########################
 
+    /**
+     * Recibe un valor, lo comprueba y modifica la vida del enemigo.
+     * 
+     * @param cantidad Cantidad de daño que recibe el enemigo.
+     * @return Mensaje para el usuario con cantidad de daño recibido.
+     */
     public String recibirDanio(int cantidad){
         if (vida - cantidad < 0){
             vida = 0;
@@ -65,16 +79,25 @@ public class Enemigo {
         return "El guardián ha recibido " + cantidad + " de daño.";
     }
 
+    /**
+     * Usa la función recibirDanio del objeto jugador que recibe y aplica el daño
+     * del atributo danio.
+     * 
+     * @param jugador Objeto que va a recibir el daño
+     * @return Mensaje para el usuario con cantidad de daño recibido.
+     */
     public String atacar(Jugador jugador){
         jugador.recibirDanio(danio);
         return "Recibes " + jugador.danioRecibido(danio) + " de daño.";
     }
 
+    /**
+     * Comprueba el atributo "vida" y devuelve un boolean en función de
+     * si es igual o menor a 0.
+     * 
+     * @return True si vida es mayor a 0
+     */
     public boolean estaVivo(){
-        if (vida <= 0){
-            return false;
-        }else{
-            return true;
-        }
+        return (vida <= 0) ? false : true;
     }
 }

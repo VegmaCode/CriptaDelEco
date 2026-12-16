@@ -1,20 +1,28 @@
 package com.vestevez.criptadeleco;
 
 import java.util.Scanner;
-
 import com.vestevez.criptadeleco.Habitacion.Direccion;
 
 public class Comandos {
+    //Colores para los textos del juego:
     public static final String ANSI_RESET = "\u001B[0m";
     public static final String ANSI_YELLOW = "\u001B[33m";
     public static final String ANSI_CYAN_BRIGHT = "\u001B[96m";
+    
     private Scanner scanner = new Scanner(System.in);
+    private static Scanner p_scn = new Scanner(System.in);
     private Juego juego;
 
     public Comandos(Juego juego) {
         this.juego = juego;
     }
 
+    /**
+     * Lee un input de un usuario, mostrando una estética de consola cmd 
+     * con el texto en azul.
+     * 
+     * @return Texto introducido por el usuario
+     */
     public String leerComando() {
         String cmd;
         System.out.print(ANSI_CYAN_BRIGHT + "> ");
@@ -23,44 +31,100 @@ public class Comandos {
         return cmd;
     }
 
+    /**
+     * Lee un input de un usuario, mostrando una estética de consola cmd 
+     * con el texto en azul. (Método estático)
+     * 
+     * @return Texto introducido por el usuario
+     */
+    public static String leerInput() {
+        String cmd;
+        System.out.print(ANSI_CYAN_BRIGHT + "> ");
+        cmd = p_scn.nextLine();
+        System.out.print(ANSI_RESET);
+        return cmd;
+    }
+
+    /**
+     * Muestra un texto de confirmación y espera un input del usuario.
+     * (Uso en el inicio del juego)
+     */
     public void confirmarInicio() {
         System.out.println();
-        System.out.println("Cuando estés listo, pulsa " + ANSI_YELLOW + "Enter" + ANSI_RESET + " para iniciar la partida.");
+        System.out.println(
+                "Cuando estés listo, pulsa " + ANSI_YELLOW + "Enter" + ANSI_RESET + " para iniciar la partida.");
         scanner.nextLine();
     }
 
+    /**
+     * Muestra un texto de confirmación y espera un input del usuario.
+     * (Uso durante el combate)
+     */
     public void confirmarAtaque() {
         System.out.println();
         System.out.println("Pulsa " + ANSI_YELLOW + "Enter" + ANSI_RESET + " para volver a atacar.");
         scanner.nextLine();
     }
 
-    public void confirmarFin() {
+    /**
+     * Muestra un texto de confirmación y espera un input del usuario.
+     * (Uso tras completar el juego)
+     */
+    public void confirmarVictoria() {
         System.out.println();
         System.out.println("Enhorabuena guerrero, pulsa " + ANSI_YELLOW + "Enter" + ANSI_RESET + " para salir.");
         scanner.nextLine();
     }
 
-    public boolean confirmarSalir(){
+    /**
+     * Muestra un texto de confirmación y espera un input del usuario.
+     * (Uso en caso de derrota)
+     */
+    public void confirmarDerrota() {
+        System.out.println();
+        System.out.println("Más suerte la próxima vez, pulsa " + ANSI_YELLOW + "Enter" + ANSI_RESET + " para salir.");
+        scanner.nextLine();
+    }
+
+    /**
+     * Muestra un texto de confirmación y espera un input del usuario.
+     * (Uso en caso de salida del juego)
+     */
+    public boolean confirmarSalir() {
         System.out.println("\n¿Quieres cerrar el juego? s/n");
-        if (scanner.nextLine().trim().toLowerCase().equals("s")){
+        if (scanner.nextLine().trim().toLowerCase().equals("s")) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
 
+    /**
+     * Muestra un texto de confirmación y espera un input del usuario.
+     * (Uso en caso de llegada a habitación FINAL sin TESORO)
+     */
     public void confirmarTextoSinAmuleto() {
         System.out.println();
-        System.out.println("Debes volver a por el amuleto, pulsa " + ANSI_YELLOW + "Enter" + ANSI_RESET + " para continuar.");
+        System.out.println(
+                "Debes volver a por el amuleto, pulsa " + ANSI_YELLOW + "Enter" + ANSI_RESET + " para continuar.");
         scanner.nextLine();
 
     }
 
+    /**
+     * Imprime por pantalla un código ASCI para limpiar el texto de la consola.
+     */
     public void limpiarPantalla() {
         System.out.print("\033[2J\033[H");
     }
 
+    /**
+     * Recibe un string, elimina espacios y lo pasa a minúsculas y en función de
+     * su contenido llama a las diferentes funciones del juego o muestra mensajes 
+     * de advertencia o error.
+     * 
+     * @param comando Comando introducido por el usuario.
+     */
     public void analizarComando(String comando) {
         comando = comando.toLowerCase();
         comando = comando.trim();
@@ -70,48 +134,50 @@ public class Comandos {
                 if (partes.length > 1) {
                     switch (partes[1]) {
                         case "norte":
-                            juego.cmdIr("n");
+                            juego.cmdIr(Direccion.NORTE);
                             break;
                         case "n":
-                            juego.cmdIr("n");
+                            juego.cmdIr(Direccion.NORTE);
                             break;
                         case "sur":
-                            juego.cmdIr("s");
+                            juego.cmdIr(Direccion.SUR);
                             break;
                         case "s":
-                            juego.cmdIr("s");
+                            juego.cmdIr(Direccion.SUR);
                             break;
                         case "este":
-                            juego.cmdIr("e");
+                            juego.cmdIr(Direccion.ESTE);
                             break;
                         case "e":
-                            juego.cmdIr("e");
+                            juego.cmdIr(Direccion.ESTE);
                             break;
                         case "oeste":
-                            juego.cmdIr("o");
+                            juego.cmdIr(Direccion.OESTE);
                             break;
                         case "o":
-                            juego.cmdIr("o");
+                            juego.cmdIr(Direccion.OESTE);
                             break;
                         default:
-                            System.out.println("Dirección no reconocida, debe ser " + ANSI_YELLOW + "(norte, sur, este o oeste)\n" + ANSI_RESET);
+                            System.out.println("Dirección no reconocida, debe ser " + ANSI_YELLOW
+                                    + "(norte, sur, este o oeste)\n" + ANSI_RESET);
                             break;
                     }
-                }else{
-                    System.out.println("Dirección no reconocida, debe ser " + ANSI_YELLOW + "(norte, sur, este o oeste)\n" + ANSI_RESET);
+                } else {
+                    System.out.println("Dirección no reconocida, debe ser " + ANSI_YELLOW
+                            + "(norte, sur, este o oeste)\n" + ANSI_RESET);
                 }
                 break;
             case "n":
-                juego.cmdIr("n");
+                juego.cmdIr(Direccion.NORTE);
                 break;
             case "s":
-                juego.cmdIr("s");
+                juego.cmdIr(Direccion.SUR);
                 break;
             case "e":
-                juego.cmdIr("e");
+                juego.cmdIr(Direccion.ESTE);
                 break;
             case "o":
-                juego.cmdIr("o");
+                juego.cmdIr(Direccion.OESTE);
                 break;
             case "describir":
                 juego.cmdDescribir();
@@ -176,7 +242,7 @@ public class Comandos {
                     }
                 } else {
                     System.out.println(
-                            "Es necesario indicar en qué direccion está la puerta que quieres abrir.\nEjemplos:\nabrir norte\nabrir s\n");
+                            "Es necesario indicar en qué direccion está la puerta que quieres abrir.\nEjemplo:\n"+ ANSI_YELLOW + "«abrir norte»" + ANSI_RESET + "o" + ANSI_YELLOW + "«abrir n»" + ANSI_RESET + ".\n");
                 }
                 break;
             case "atacar":
@@ -204,13 +270,14 @@ public class Comandos {
                 limpiarPantalla();
                 break;
             case "salir":
-                if (confirmarSalir()){
+                if (confirmarSalir()) {
                     System.exit(0);
                 }
                 break;
             default:
                 System.out.println(
-                        "Comando no reconocido, escribe " + ANSI_YELLOW + "«ayuda»" + ANSI_RESET +  " para mostrar la lista de comandos disponibles.\n");
+                        "Comando no reconocido, escribe " + ANSI_YELLOW + "«ayuda»" + ANSI_RESET
+                                + " para mostrar la lista de comandos disponibles.\n");
                 break;
         }
     }

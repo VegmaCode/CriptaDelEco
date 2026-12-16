@@ -28,6 +28,7 @@ public class Habitacion {
     private String idLlaveEste;
     private String idLlaveOeste;
 
+    // Objetos almacenados, enemigos y tipo:
     private List<Objeto> objetos;
     private Enemigo enemigo;
     private TipoHabitacion tipo;
@@ -38,25 +39,6 @@ public class Habitacion {
 
     public enum Direccion {
         NORTE, SUR, ESTE, OESTE
-    }
-
-    private Direccion opuesta(Direccion direccion) {
-        switch (direccion) {
-            case NORTE:
-                return Direccion.SUR;
-            case SUR:
-                return Direccion.NORTE;
-            case ESTE:
-                return Direccion.OESTE;
-            case OESTE:
-                return Direccion.ESTE;
-            default:
-                return Direccion.NORTE;
-        }
-    }
-
-    public TipoHabitacion getTipoHabitacion(){
-        return tipo;
     }
 
     public Habitacion(String id, String nombre, String descripcion, String descripcionCorta, TipoHabitacion tipo) {
@@ -74,108 +56,11 @@ public class Habitacion {
     }
 
     // ########################
-    // - NAVEGACION Y SALIDAS -
+    // - Getters -
     // ########################
 
-    public Habitacion getNorte() {
-        return norte;
-    }
-
-    public Habitacion getSur() {
-        return sur;
-    }
-
-    public Habitacion getEste() {
-        return este;
-    }
-
-    public Habitacion getOeste() {
-        return oeste;
-    }
-
-    public void setNorte(Habitacion norte) {
-        this.norte = norte;
-    }
-
-    public void setSur(Habitacion sur) {
-        this.sur = sur;
-    }
-
-    public void setEste(Habitacion este) {
-        this.este = este;
-    }
-
-    public void setOeste(Habitacion oeste) {
-        this.oeste = oeste;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public String getIdLlave(Direccion direccion) {
-        switch (direccion) {
-            case NORTE:
-                return idLlaveNorte;
-            case SUR:
-                return idLlaveSur;
-            case ESTE:
-                return idLlaveEste;
-            case OESTE:
-                return idLlaveOeste;
-            default:
-                return "";
-        }
-    }
-
-    public void setCerradura(Direccion direccion, Boolean cerrada) {
-        switch (direccion) {
-            case NORTE:
-                this.norteCerrada = cerrada;
-                break;
-            case SUR:
-                this.surCerrada = cerrada;
-                break;
-            case ESTE:
-                this.esteCerrada = cerrada;
-                break;
-            case OESTE:
-                this.oesteCerrada = cerrada;
-                break;
-            default:
-                break;
-        }
-    }
-
-    public void setIdLlave(Direccion direccion, String id){
-        switch (direccion) {
-            case NORTE:
-                this.idLlaveNorte = id;
-                break;
-            case SUR:
-                this.idLlaveSur = id;
-                break;
-            case ESTE:
-                this.idLlaveEste = id;
-                break;
-            default:
-                this.idLlaveOeste = id;
-                break;
-        }
-    }
-
-    public boolean puertaCerradaEnDireccion(Direccion direccion){
-        switch (direccion) {
-            case NORTE: return norteCerrada;
-            case SUR: return surCerrada;
-            case ESTE: return esteCerrada;
-            case OESTE: return oesteCerrada;
-            default: return true;
-        }
-    }
-
-    public void marcarVisitada() {
-        this.visitada = true;
+    public TipoHabitacion getTipoHabitacion() {
+        return tipo;
     }
 
     public boolean isVisitada() {
@@ -197,12 +82,103 @@ public class Habitacion {
         }
     }
 
+    public Habitacion getNorte() {
+        return norte;
+    }
+
+    public Habitacion getSur() {
+        return sur;
+    }
+
+    public Habitacion getEste() {
+        return este;
+    }
+
+    public Habitacion getOeste() {
+        return oeste;
+    }
+
     public String getDescripcion() {
         return descripcion;
     }
 
     public String getNombre() {
         return nombre;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getIdLlave(Direccion direccion) {
+        switch (direccion) {
+            case NORTE:
+                return idLlaveNorte;
+            case SUR:
+                return idLlaveSur;
+            case ESTE:
+                return idLlaveEste;
+            case OESTE:
+                return idLlaveOeste;
+            default:
+                return "";
+        }
+    }
+
+    // ########################
+    // - Setters -
+    // ########################
+
+    public void setNorte(Habitacion norte) {
+        this.norte = norte;
+    }
+
+    public void setSur(Habitacion sur) {
+        this.sur = sur;
+    }
+
+    public void setEste(Habitacion este) {
+        this.este = este;
+    }
+
+    public void setOeste(Habitacion oeste) {
+        this.oeste = oeste;
+    }
+
+    public void setCerradura(Direccion direccion, Boolean cerrada) {
+        switch (direccion) {
+            case NORTE:
+                this.norteCerrada = cerrada;
+                break;
+            case SUR:
+                this.surCerrada = cerrada;
+                break;
+            case ESTE:
+                this.esteCerrada = cerrada;
+                break;
+            case OESTE:
+                this.oesteCerrada = cerrada;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void setIdLlave(Direccion direccion, String id) {
+        switch (direccion) {
+            case NORTE:
+                this.idLlaveNorte = id;
+                break;
+            case SUR:
+                this.idLlaveSur = id;
+                break;
+            case ESTE:
+                this.idLlaveEste = id;
+                break;
+            default:
+                this.idLlaveOeste = id;
+                break;
+        }
     }
 
     private void setSalida(Direccion direccion, Habitacion habitacion) {
@@ -222,6 +198,25 @@ public class Habitacion {
         }
     }
 
+    // ########################
+    // - NAVEGACION Y SALIDAS -
+    // ########################
+
+    /**
+     * Cambia el estado de visitada a true.
+     * (Visitada puede influir en como se muestran algunos textos)
+     * 
+     */
+    public void marcarVisitada() {
+        this.visitada = true;
+    }
+
+    /**
+     * Comprueba si hay una habitación en la dirección que recibe.
+     * 
+     * @param direccion Dirección a comprobar
+     * @return (Si hay salida -> true)
+     */
     public boolean haySalida(Direccion direccion) {
         switch (direccion) {
             case NORTE:
@@ -237,15 +232,46 @@ public class Habitacion {
         }
     }
 
-    public void conectar(Direccion direccion, Habitacion otra) {
-        if (otra == null) {
-            return;
+    /**
+     * Recibe una dirección y devuelve su opuesta.
+     * 
+     * @param direccion Dirección a invertir
+     * @return dirección opuesta
+     */
+    private Direccion opuesta(Direccion direccion) {
+        switch (direccion) {
+            case NORTE:
+                return Direccion.SUR;
+            case SUR:
+                return Direccion.NORTE;
+            case ESTE:
+                return Direccion.OESTE;
+            case OESTE:
+                return Direccion.ESTE;
+            default:
+                return Direccion.NORTE;
         }
+    }
 
+    /**
+     * Establece una conexión con la habitación recibida en la dirección indicada.
+     * A su vez, en la habitación que recibe, establece una conexión a esta misma en su dirección opuesta.
+     * 
+     * @param direccion Dirección en la que se va a conectar la habitación
+     * @param otra Habitación a conectar
+     */
+    public void conectar(Direccion direccion, Habitacion otra) {
         setSalida(direccion, otra);
         otra.setSalida(opuesta(direccion), this);
     }
 
+    /**
+     * Comprueba si una salida o puerta está cerrada en una
+     * direccion.
+     * 
+     * @param direccion Dirección a comprobar
+     * @return Estado de la cerradura (cerrada -> true)
+     */
     public boolean puertaCerrada(Direccion direccion) {
         switch (direccion) {
             case NORTE:
@@ -261,6 +287,14 @@ public class Habitacion {
         }
     }
 
+    /**
+     * Modifica el estado de una puerta o salida a abierta (false) comprobando
+     * si el jugador tiene la llave correcta comprobando su id.
+     * 
+     * @param direccion Dirección de la puerta a abrir
+     * @param llave Objeto que porta el jugador en su inventario
+     * @return (Si la puerta se pudo abrir -> true)
+     */
     public boolean abrirPuerta(Direccion direccion, Objeto llave) {
         if (!puertaCerrada(direccion)) {
             return true;
@@ -274,6 +308,10 @@ public class Habitacion {
         }
     }
 
+    /**
+     * Muestra el nombre, descripción y objetos o enemigos de la habitación en caso de que los hubiera.
+     * 
+     */
     public void observar() {
         String linea = "+------------------------------------------------------------------+";
         String formato = "| %-65s|%n";
@@ -304,14 +342,30 @@ public class Habitacion {
     // - Métodos de Objetos -
     // ########################
 
+    /**
+     * Añade o devuelve un objeto a la lista de la habitación
+     * 
+     * @param objeto Objeto a añadir
+     */
     public void anadirObjeto(Objeto objeto) {
         objetos.add(objeto);
     }
 
+    /**
+     * Elimina un objeto de la lista de la habitación
+     * 
+     * @param objeto Objeto a eliminar
+     */
     public void quitarObjeto(Objeto objeto) {
         objetos.remove(objeto);
     }
 
+    /**
+     * Recibe el nombre de un objeto, lo recorta y pasa a minúsculas y en caso
+     * de existir devuelve dicho objeto.
+     * 
+     * @param objeto Nombre del objeto a buscar
+     */
     public Objeto buscarObjeto(String objeto) {
         objeto = objeto.trim().toLowerCase();
         for (Objeto obj : objetos) {
@@ -326,6 +380,11 @@ public class Habitacion {
     // - Métodos de Enemigos -
     // ########################
 
+    /**
+     * Comprueba si la habitación tiene un objeto de tipo Enemigo y si su vida es mayor a 0
+     * 
+     * @return (Si enemigo con mas de 0 de vida -> true)
+     */
     public boolean tieneEnemigoVivo() {
         if (this.enemigo != null && this.enemigo.getVida() > 0) {
             return true;

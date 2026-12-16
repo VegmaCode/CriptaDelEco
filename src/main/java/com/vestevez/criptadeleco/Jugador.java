@@ -120,6 +120,13 @@ public class Jugador {
     // - Movimiento -
     // ########################
 
+    /**
+     * Recibe una dirección y comprueba si hay salida y el estado de la cerradura en la 
+     * habitación actual en la dirección indicada.
+     * 
+     * @param direccion Dirección en la que se quiere avanzar
+     * @return (En caso de salida abierta -> true)
+     */
     public boolean mover(Habitacion.Direccion direccion) {
         if (this.habitacionActual.getSalida(direccion) == null || habitacionActual.puertaCerrada(direccion)) {
             return false;
@@ -133,6 +140,12 @@ public class Jugador {
     // - Inventario y equipo -
     // ########################
 
+    /**
+     * Recibe un objeto y si hay espacio disponible lo añade al inventario del jugador
+     * 
+     * @param objeto Objeto a añadir
+     * @return (Si el objeto se añade al inventario -> true)
+     */
     public boolean coger(Objeto objeto) {
         if (invetarioLleno() ) {
             return false;
@@ -142,6 +155,13 @@ public class Jugador {
         }
     }
 
+    /**
+     * Recibe un objeto y lo retira del inventario del jugador.
+     * En caso de soltar un ARMA devuelve del daño base al jugador.
+     * 
+     * @param objeto Objeto a añadir
+     * @return (Si el objeto se añade al inventario -> true)
+     */
     public Objeto soltar(String id) {
         if (inventario != null) {
             for (int i = 0; i < inventario.size(); i++) {
@@ -158,7 +178,12 @@ public class Jugador {
         return null;
     }
 
-
+    /**
+     * Recibe el id de un objeto y comprueba si está presente en el inventario del jugador.
+     * 
+     * @param id id del objeto a buscar
+     * @return (Si objeto presente -> true)
+     */
     public boolean tieneObjeto(String id) {
         if (inventario != null) {
             for (int i = 0; i < inventario.size(); i++) {
@@ -170,6 +195,12 @@ public class Jugador {
         return false;
     }
 
+    /**
+     * Recibe el Tipo de un objeto y comprueba si está presente en el inventario del jugador.
+     * 
+     * @param tipo Tipo del objeto a buscar
+     * @return (Si objeto presente -> true)
+     */
     public boolean tieneObjetoPorTipo(TipoObjeto tipo){
         if (inventario != null){
             for (Objeto objeto : inventario) {
@@ -181,6 +212,12 @@ public class Jugador {
         return false;
     }
 
+    /**
+     * Recibe el nombre de un objeto y comprueba si está presente en el inventario del jugador.
+     * 
+     * @param nombre Nombre del objeto a buscar
+     * @return (Si objeto presente -> true)
+     */
     public Objeto buscarEnInventario(String nombre) {
         if (inventario != null) {
             for (int i = 0; i < inventario.size(); i++) {
@@ -191,6 +228,13 @@ public class Jugador {
         }
         return null;
     }
+
+    /**
+     * Recibe el Tipo de un objeto y comprueba si está presente en el inventario del jugador.
+     * 
+     * @param tipo Tipo del objeto a buscar
+     * @return (Si objeto presente -> true)
+     */
     public Objeto buscarEnInventarioPorTipo(TipoObjeto tipo) {
         if (inventario != null) {
             for (int i = 0; i < inventario.size(); i++) {
@@ -202,6 +246,11 @@ public class Jugador {
         return null;
     }
 
+    /**
+     * Recorre el inventario y devuelve en un array el nombre de los objetos presentes
+     * 
+     * @return Objetos presentes en el inventario
+     */
     public String[] listarInventario() {
         String[] items = new String[3];
         Arrays.fill(items, "Vacío");
@@ -217,18 +266,35 @@ public class Jugador {
         return items;
     }
 
+    /**
+     * Comprueba si el inventario a alcanzado su tamaño máximo 
+     * según capacidadInventario
+     * 
+     * @return (Si inventario lleno -> true)
+     */
     public boolean invetarioLleno() {
-        if (inventario.size() >= 3) {
+        if (inventario.size() >= capacidadInventario) {
             return true;
         } else {
             return false;
         }
     }
 
+    /**
+     * Modifica el daño del jugador según el objeto que recibe
+     * 
+     * @param objeto Arma a equipar
+     */
     public void equiparArma(Objeto objeto) {
         setDanio(objeto.getValor());
     }
 
+    /**
+     * Pendiente de implementar en un futuro.
+     * Recibe un objeto, comprueba si está presente en el inventario y la guarda en armaduraEquipada.
+     * 
+     * @param objeto Armadura a equipar
+     */
     public void equiparArmadura(Objeto objeto) {
         if (getArmaduraEquipada() != null) {
             for (int i = 0; i < inventario.size(); i++) {
@@ -243,24 +309,39 @@ public class Jugador {
     // - Vida, Energia, Magia -
     // ########################
 
+    /**
+     * Recibe una cantidad de daño de un enemigo, comprueba si
+     * el jugador porta una armadura para reducir el daño.
+     * 
+     * @param cantidad
+     */
     public void recibirDanio(int cantidad) {
         if (getArmaduraEquipada() != null) {
             cantidad -= getArmaduraEquipada().getValor();
         }
         if (this.energia < cantidad) {
-            System.out.println("\n" + this.nombre + ", te has quedado sin energía vital.\n");
-            System.out.println("\nPulsa enter para salir.");
-            System.exit(0);
+            energia = 0;
         } else {
             this.energia -= cantidad;
         }
         danioRecibido(cantidad);
     }
 
+    /**
+     * Se usa como getter público para el parámetro que recibe.
+     * 
+     * @param cantidad Cantidad que recibe
+     * @return Cantidad que devuelve
+     */
     public int danioRecibido(int cantidad){
         return cantidad;
     }
 
+    /**
+     * Modifica la energía del jugador en función del parámetro que recibe
+     * 
+     * @param cantidad Energia a restaurar
+     */
     public void curar(int cantidad) {
         if ((energia + cantidad) > energiaMaxima) {
             energia = energiaMaxima;
@@ -269,6 +350,11 @@ public class Jugador {
         }
     }
 
+    /**
+     * Modifica la magia del jugador en función del parámetro que recibe
+     * 
+     * @param cantidad Magia a restaurar
+     */
     public void recuperarMagia(int cantidad) {
         if ((magia + cantidad) > magiaMaxima) {
             magia = magiaMaxima;
@@ -277,6 +363,13 @@ public class Jugador {
         }
     }
 
+    /**
+     * Comprueba la cantidad de magia disponible y si es suficiente, resta la cantidad de magia 
+     * recibida.
+     * 
+     * @param cantidad Magia a consumir
+     * @return (Si magia suficiente -> true)
+     */
     public boolean gastarMagia(int cantidad) {
         if ((cantidad) > magia) {
             return false;
@@ -286,7 +379,12 @@ public class Jugador {
         }
     }
 
+    /**
+     * Comprueba la cantidad de energía del jugador.
+     * 
+     * @return (Si energía mayor que 0 -> true)
+     */
     public boolean estaVivo(){
-            return (energia > 0) ? true : false;
+            return (energia <= 0) ? false : true;
     }
 }

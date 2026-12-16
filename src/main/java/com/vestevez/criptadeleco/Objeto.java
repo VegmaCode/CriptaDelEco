@@ -57,6 +57,14 @@ public class Objeto {
         return cogible;
     }
 
+    public boolean isEncendido() {
+        return encendido;
+    }
+
+    // ########################
+    // - Setters -
+    // ########################
+
     public void setUsos(int usos) {
         if (this.usos + usos < 0){
             this.usos = 0;
@@ -65,24 +73,19 @@ public class Objeto {
         }
     }
 
-    // ########################
-    // - Lógica y estado -
-    // ########################
-
     public void setEncendido(boolean encendido) {
         this.encendido = encendido;
     }
 
-    public boolean isEncendido() {
-        return encendido;
-    }
+    // ########################
+    // - Lógica y estado -
+    // ########################
 
-    private void consumirUso() {
-        if (usos > 0) {
-            usos--;
-        }
-    }
-
+    /**
+     * Comprueba la cantidad de usos restantes del objeto.
+     * 
+     * @return (Si usos = 0 -> true)
+     */
     public boolean agotado() {
         if (this.usos == 0) {
             return true;

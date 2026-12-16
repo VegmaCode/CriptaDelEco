@@ -152,7 +152,7 @@ public class Mundo {
                                 "antorcha",
                                 llave_2);
 
-                // COLOCAR CADA COSA EN SU SITIO:
+                // COLOCAR CADA OBJETO EN UNA HABITACIÓN
                 entrada.anadirObjeto(antorcha);
                 celda.anadirObjeto(carta);
                 almacen.anadirObjeto(llave_1);
@@ -161,7 +161,7 @@ public class Mundo {
                 camaraGuardian.setEnemigo(guardian);
                 camaraAmuleto.anadirObjeto(amuleto);
 
-                // CREAR CONEXIONES:
+                // CREAR CONEXIONES ENTRE HABITACIONES:
                 entrada.conectar(Habitacion.Direccion.NORTE, almacen);
                 almacen.conectar(Habitacion.Direccion.OESTE, celda);
                 almacen.conectar(Habitacion.Direccion.NORTE, galeria);
@@ -170,7 +170,7 @@ public class Mundo {
                 galeria.conectar(Habitacion.Direccion.NORTE, camaraAmuleto);
                 camaraAmuleto.conectar(Habitacion.Direccion.NORTE, escalera);
 
-                // CERRAR HABITACIONES:
+                // AJUSTAR CERRADURAS DE LAS HABITACIONES
                 galeria.setCerradura(Direccion.NORTE, true);
                 galeria.setIdLlave(Direccion.NORTE, "llave_2");
                 galeria.setCerradura(Direccion.OESTE, true);
