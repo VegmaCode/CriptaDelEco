@@ -1,77 +1,81 @@
-# CriptaDelEco
+# 🕯️ La Cripta del Eco Perdido
 
-**A Java-based conversational adventure game played entirely through the console.**
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Tipo](https://img.shields.io/badge/G%C3%A9nero-Aventura_Conversacional-4B382A?style=for-the-badge)
+![Interfaz](https://img.shields.io/badge/Interfaz-Consola_ANSI-1E1E1E?style=for-the-badge)
 
-CriptaDelEco is a text-based adventure project developed entirely in Java, focused on interactive storytelling, exploration and command-based gameplay.
+> *"Bajo la abadía en ruinas duerme una cripta sellada, y en ella, el Amuleto del Eco. Has descendido a buscarlo... y la puerta de piedra se ha cerrado tras de ti."*
 
-## Features
-
-- Console-based gameplay.
-- Object-oriented architecture.
-- Interactive game world.
-- Player inventory and item management.
-- Room exploration and interactions.
-
-## Technologies
-
-- Java 25
-- Apache Maven 3.10.3
-
-## Requirements
-
-- JDK 25 or later.
-- Apache Maven 3.10.3 or later.
-
-## Getting Started
-
-### Clone the repository
-
-```bash
-git clone https://github.com/VegmaCode/CriptaDelEco.git
-cd CriptaDelEco
-```
-
-### Compile the project
-
-```bash
-mvn clean compile
-```
-
-### Run the game
-
-```bash
-mvn exec:java
-```
-
-## Project Structure
-
-```text
-CriptaDelEco/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/vestevez/criptadeleco/
-│   │   └── resources/
-│   └── test/
-│       └── java/
-├── pom.xml
-├── .gitignore
-└── README.md
-```
-
-## Development Status
-
-This project is currently under development.
-
-New mechanics, interactions and gameplay features will be added as development progresses.
-
-## Player guide map
-![Game map](./Mapa_del_juego.jpeg)
-
-## Author
-
-**Victor Estevez**
+**La Cripta del Eco Perdido** es una aventura conversacional de exploración, puzles y combate por turnos desarrollada en Java para consola. Te pondrás en la piel de un explorador atrapado en las profundidades de una abadía antigua cuyo único objetivo es encontrar el **Amuleto del Eco** y escapar con vida.
 
 ---
 
-Developed with Java.
+## ⚔️ Características del juego
+
+* **Exploración interconectada:** 8 estancias únicas conectadas por puntos cardinales con descripciones que cambian si ya las has visitado.
+* **Gestión táctica de inventario:** Capacidad limitada a **3 objetos simultáneos**. Deberás decidir qué llevar y qué dejar atrás en cada sala.
+* **Mecánicas de entorno:** Salas sumidas en la oscuridad que requieren fuentes de luz encendidas, puertas cerradas con llaves específicas y pistas en manuscritos.
+* **Combate por turnos:** Enfréntate al Guardián de piedra de la cripta, donde la iniciativa (quién ataca primero) se decide aleatoriamente al entrar en combate.
+* **Interfaz enriquecida en terminal:** Uso de códigos de escape ANSI para resaltar comandos, objetos y direcciones, además de limpiar la pantalla entre acciones.
+
+---
+
+## 🗺️ Mapa de la Cripta (Guía de Exploración)
+
+Si te pierdes entre las sombras o necesitas planificar qué objetos llevar en tu inventario de 3 espacios, consulta el mapa oficial de la cripta:
+
+<p align="center">
+  <img src="./Mapa_del_juego.jpeg" alt="Mapa de la Cripta - Guía de Exploración" width="600">
+</p>
+
+*(Nota: Contiene spoilers sobre la ubicación de objetos, cerraduras y enemigos).*
+
+---
+
+## 📜 Comandos disponibles
+
+El juego interpreta comandos de texto y atajos rápidos:
+
+| Comando | Atajo | Descripción |
+| :--- | :---: | :--- |
+| `ir <dirección>` | `n`, `s`, `e`, `o` | Mueve al jugador hacia el norte, sur, este u oeste. |
+| `observar` | — | Examina detenidamente el entorno, objetos y enemigos de la sala. |
+| `describir` | `d` | Muestra de nuevo la descripción narrativa completa de la habitación. |
+| `coger <objeto>` | — | Recoge un objeto de la sala (máximo 3 en el inventario). |
+| `soltar <objeto>` | — | Deja un objeto del inventario en la habitación actual. |
+| `usar <objeto>` | — | Equipa armas, enciende/apaga antorchas, lee cartas o bebe consumibles. |
+| `abrir <dirección>` | — | Abre una puerta cerrada si llevas la llave correspondiente. |
+| `atacar` | — | Inicia el combate contra el enemigo presente en la sala. |
+| `inventario` | `i` | Muestra los 3 espacios de tu inventario actual. |
+| `estado` | — | Muestra tu salud (energía), magia, daño equipado e inventario. |
+| `ayuda` | `?` | Despliega la tabla de comandos dentro del juego. |
+| `limpiar` | `l` | Limpia el historial de texto de la consola. |
+| `salir` | — | Cierra la partida actual. |
+
+---
+
+## 🏗️ Arquitectura del proyecto
+
+El código está estructurado bajo el paquete `com.vestevez.criptadeleco` siguiendo un diseño orientado a objetos:
+
+```text
+com.vestevez.criptadeleco/
+├── Main.java         # Punto de entrada de la aplicación
+├── Juego.java        # Bucle principal, reglas de negocio, eventos y combate
+├── Comandos.java     # Parser de entrada de usuario, atajos y colores ANSI
+├── Mundo.java        # Construcción del mapa, conexiones, llaves y colocación de items
+├── Habitacion.java   # Modelo de salas, salidas, cerraduras e iluminación
+├── Jugador.java      # Gestión de estadísticas (energía, daño), movimiento e inventario
+├── Enemigo.java      # Lógica de criaturas, daño, agresividad y botín
+└── Objeto.java       # Definición de ítems, tipos, usos y estados
+```
+
+---
+
+## 🚀 Cómo jugar
+
+1. Clona este repositorio o descarga los archivos fuente.
+2. Ábrelo en tu IDE favorito (IntelliJ IDEA, Eclipse, VS Code o NetBeans).
+3. Ejecuta la clase `Main.java` dentro del paquete `com.vestevez.criptadeleco`.
+
+> 💡 **Consejo:** Ejecútalo en una terminal compatible con colores ANSI (Windows Terminal, iTerm2, GNOME Terminal o la consola integrada de tu IDE) para visualizar correctamente los colores y el limpiado de pantalla.
