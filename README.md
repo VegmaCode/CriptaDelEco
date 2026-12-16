@@ -65,6 +65,9 @@ This project is currently under development.
 
 New mechanics, interactions and gameplay features will be added as development progresses.
 
+## Player guide map
+![Game map](./Mapa_del_juego.jpeg)
+
 ## Author
 
 **Victor Estevez**
