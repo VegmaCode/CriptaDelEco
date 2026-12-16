@@ -94,7 +94,7 @@ public class Mundo {
 
                 Habitacion celda = new Habitacion(
                                 "celda", "Celda del Monje",
-                                "Una celda estrecha con un catre de paja podrida y una mesa de madera carcomida.\nAlguien vivió aquí abajo, vigilando la cripta, y dejó sus cosas ordenadas como si pensara volver.\nEn la pared hay algo grabado a cincel.\n",
+                                "Una celda estrecha con un catre de paja podrida y una mesa de madera carcomida.\nAlguien vivió aquí abajo, vigilando la cripta, y dejó sus cosas ordenadas como si pensara volver.\nSobre la mesa se ve un manuscrito.\n",
                                 "La celda del monje que vigilaba la cripta.",
                                 Habitacion.TipoHabitacion.NORMAL);
                 this.todas.add(celda);
